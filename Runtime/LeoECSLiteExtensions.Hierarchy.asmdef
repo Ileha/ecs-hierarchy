@@ -1,0 +1,14 @@
+{
+    "name": "LeoECSLiteExtensions.Hierarchy",
+    "rootNamespace": "LeoECSLiteExtensions.Hierarchy",
+    "references": ["Leopotam.EcsLite", "LeoECSLiteExtensions", "Zenject"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
