@@ -1,4 +1,6 @@
-namespace LeoECSLiteExtensions.Hierarchy.Services
+using LeoECSLiteExtensions.Hierarchy.API;
+
+namespace LeoECSLiteExtensions.Hierarchy.Extensions
 {
     public static class HierarchyWriterExtensions
     {

@@ -1,4 +1,3 @@
-using LeoECSLiteExtensions;
 using LeoECSLiteExtensions.Attributes;
 using LeoECSLiteExtensions.UnityIntegration.ECSBridge2UnityComponents.Core;
 using LeoECSLiteExtensions.ZenjectBridge;

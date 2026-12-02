@@ -1,4 +1,4 @@
-namespace LeoECSLiteExtensions.Hierarchy.Services
+namespace LeoECSLiteExtensions.Hierarchy.API
 {
     /// <summary>
     /// Changes the <typeparamref name="TKind" /> entity hierarchy. Only the feature that owns the kind and the destroy

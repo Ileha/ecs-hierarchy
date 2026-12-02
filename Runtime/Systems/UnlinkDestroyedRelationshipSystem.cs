@@ -1,3 +1,4 @@
+using LeoECSLiteExtensions.Hierarchy.API;
 using LeoECSLiteExtensions.Hierarchy.Components;
 using LeoECSLiteExtensions.Hierarchy.Services;
 using LeoECSLiteExtensions.ZenjectBridge;

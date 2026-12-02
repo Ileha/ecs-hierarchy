@@ -1,4 +1,6 @@
-namespace LeoECSLiteExtensions.Hierarchy.Components
+using LeoECSLiteExtensions.Hierarchy.Components;
+
+namespace LeoECSLiteExtensions.Hierarchy.Markers
 {
     /// <summary>
     /// Kind of <see cref="Relationship{TKind}" /> built from the Transform hierarchy: the parent is the

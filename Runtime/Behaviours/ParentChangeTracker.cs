@@ -1,4 +1,3 @@
-using LeoECSLiteExtensions;
 using LeoECSLiteExtensions.UnityIntegration.API.Registry;
 using Leopotam.EcsLite;
 using LeoECSLiteExtensions.Hierarchy.Components;

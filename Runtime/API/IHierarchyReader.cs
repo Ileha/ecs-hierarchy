@@ -1,3 +1,4 @@
+using LeoECSLiteExtensions.Hierarchy.Enumerators;
 using LeoECSLiteExtensions.ZenjectBridge.API;
 
 namespace LeoECSLiteExtensions.Hierarchy.API

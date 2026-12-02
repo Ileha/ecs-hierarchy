@@ -1,9 +1,9 @@
 #nullable enable
+using LeoECSLiteExtensions.Hierarchy.Components;
 using LeoECSLiteExtensions.ZenjectBridge.API;
 using Leopotam.EcsLite;
-using LeoECSLiteExtensions.Hierarchy.Components;
 
-namespace LeoECSLiteExtensions.Hierarchy.API
+namespace LeoECSLiteExtensions.Hierarchy.Enumerators
 {
     public struct ChildEnumerator<TKind>
         where TKind : struct
