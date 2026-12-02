@@ -1,7 +1,7 @@
 {
     "name": "LeoECSLiteExtensions.Hierarchy",
     "rootNamespace": "LeoECSLiteExtensions.Hierarchy",
-    "references": ["Leopotam.EcsLite", "LeoECSLiteExtensions", "Zenject"],
+    "references": ["GUID:e59bf9fc7d5a44b18a819a92edd46163", "GUID:d800680a79295774885dd6dc3a8b433b", "GUID:0d8beb7f090555447a6cf5ce9e54dbb4"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
