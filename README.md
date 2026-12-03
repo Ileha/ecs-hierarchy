@@ -96,4 +96,4 @@ Run it before the system that destroys entities.
 
 [com.leopotam.ecslite](https://github.com/Leopotam/ecslite),
 [com.alexey-developer89.leo-ecs-lite-extensions](https://gitlab.com/publicrepos3/leoecs-lite-extensions),
-[Extenject](https://github.com/Mathijs-Bakker/Extenject) (`net.bobbo.extenject`).
+Zenject 9+ (the original or any Extenject build; not a package dependency, so install the one you use).
