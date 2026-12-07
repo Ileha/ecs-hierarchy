@@ -1,7 +1,10 @@
 #nullable enable
+using System.Runtime.CompilerServices;
 using LeoECSLiteExtensions.Hierarchy.Components;
-using LeoECSLiteExtensions.ZenjectBridge.API;
 using Leopotam.EcsLite;
+#if ENABLE_IL2CPP
+using Unity.IL2CPP.CompilerServices;
+#endif
 
 namespace LeoECSLiteExtensions.Hierarchy.Enumerators
 {
@@ -10,11 +13,11 @@ namespace LeoECSLiteExtensions.Hierarchy.Enumerators
     {
         private readonly EcsPool<Relationship<TKind>> _pool;
         private readonly EcsWorld _world;
-        private readonly IEcsFilter? _filter;
+        private readonly EcsFilter? _filter;
         private EcsPackedEntity _next;
         private int _self;
 
-        internal ChildEnumerator(EcsPool<Relationship<TKind>> pool, EcsWorld world, int parent, IEcsFilter? filter,
+        internal ChildEnumerator(EcsPool<Relationship<TKind>> pool, EcsWorld world, int parent, EcsFilter? filter,
             bool includeSelf = false)
         {
             _self = includeSelf ? parent : -1;
@@ -35,6 +38,11 @@ namespace LeoECSLiteExtensions.Hierarchy.Enumerators
 
         public ChildEnumerator<TKind> GetEnumerator() => this;
 
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+#if ENABLE_IL2CPP
+        [Il2CppSetOption(Option.NullChecks, false)]
+        [Il2CppSetOption(Option.ArrayBoundsChecks, false)]
+#endif
         public bool MoveNext()
         {
             if (HierarchyLinks.TryTakeSelf(ref _self, _filter, out var self))
@@ -65,11 +73,11 @@ namespace LeoECSLiteExtensions.Hierarchy.Enumerators
     {
         private readonly EcsPool<Relationship<TKind>> _pool;
         private readonly EcsWorld _world;
-        private readonly IEcsFilter? _filter;
+        private readonly EcsFilter? _filter;
         private EcsPackedEntity _next;
         private int _self;
 
-        internal AncestorEnumerator(EcsPool<Relationship<TKind>> pool, EcsWorld world, int entity, IEcsFilter? filter,
+        internal AncestorEnumerator(EcsPool<Relationship<TKind>> pool, EcsWorld world, int entity, EcsFilter? filter,
             bool includeSelf = false)
         {
             _self = includeSelf ? entity : -1;
@@ -90,6 +98,11 @@ namespace LeoECSLiteExtensions.Hierarchy.Enumerators
 
         public AncestorEnumerator<TKind> GetEnumerator() => this;
 
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+#if ENABLE_IL2CPP
+        [Il2CppSetOption(Option.NullChecks, false)]
+        [Il2CppSetOption(Option.ArrayBoundsChecks, false)]
+#endif
         public bool MoveNext()
         {
             if (HierarchyLinks.TryTakeSelf(ref _self, _filter, out var self))
@@ -123,11 +136,11 @@ namespace LeoECSLiteExtensions.Hierarchy.Enumerators
         private readonly EcsPool<Relationship<TKind>> _pool;
         private readonly EcsWorld _world;
         private readonly int _root;
-        private readonly IEcsFilter? _filter;
+        private readonly EcsFilter? _filter;
         private bool _started;
         private int _self;
 
-        internal DescendantEnumerator(EcsPool<Relationship<TKind>> pool, EcsWorld world, int root, IEcsFilter? filter,
+        internal DescendantEnumerator(EcsPool<Relationship<TKind>> pool, EcsWorld world, int root, EcsFilter? filter,
             bool includeSelf = false)
         {
             _self = includeSelf ? root : -1;
@@ -143,6 +156,10 @@ namespace LeoECSLiteExtensions.Hierarchy.Enumerators
 
         public DescendantEnumerator<TKind> GetEnumerator() => this;
 
+#if ENABLE_IL2CPP
+        [Il2CppSetOption(Option.NullChecks, false)]
+        [Il2CppSetOption(Option.ArrayBoundsChecks, false)]
+#endif
         public bool MoveNext()
         {
             if (HierarchyLinks.TryTakeSelf(ref _self, _filter, out var self))
@@ -163,6 +180,10 @@ namespace LeoECSLiteExtensions.Hierarchy.Enumerators
             return false;
         }
 
+#if ENABLE_IL2CPP
+        [Il2CppSetOption(Option.NullChecks, false)]
+        [Il2CppSetOption(Option.ArrayBoundsChecks, false)]
+#endif
         private bool TryAdvance()
         {
             if (!_started)
@@ -194,6 +215,11 @@ namespace LeoECSLiteExtensions.Hierarchy.Enumerators
             return false;
         }
 
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+#if ENABLE_IL2CPP
+        [Il2CppSetOption(Option.NullChecks, false)]
+        [Il2CppSetOption(Option.ArrayBoundsChecks, false)]
+#endif
         private bool TryStep(int entity, out int firstChild)
         {
             firstChild = -1;
@@ -210,6 +236,7 @@ namespace LeoECSLiteExtensions.Hierarchy.Enumerators
                 && HierarchyLinks.TryUnpack(_pool, _world, links.FirstChild, out firstChild);
         }
 
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private bool Set(int entity)
         {
             Current = entity;
@@ -217,9 +244,14 @@ namespace LeoECSLiteExtensions.Hierarchy.Enumerators
         }
     }
 
+#if ENABLE_IL2CPP
+    [Il2CppSetOption(Option.NullChecks, false)]
+    [Il2CppSetOption(Option.ArrayBoundsChecks, false)]
+#endif
     internal static class HierarchyLinks
     {
         /// <summary>A link counts only when the entity is alive and still in the hierarchy.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool TryUnpack<TKind>(EcsPool<Relationship<TKind>> pool, EcsWorld world, in EcsPackedEntity link, out int entity)
             where TKind : struct
         {
@@ -227,7 +259,8 @@ namespace LeoECSLiteExtensions.Hierarchy.Enumerators
         }
 
         /// <summary>Yields the pending self entity once, when the filter has it.</summary>
-        public static bool TryTakeSelf(ref int self, IEcsFilter? filter, out int entity)
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static bool TryTakeSelf(ref int self, EcsFilter? filter, out int entity)
         {
             entity = self;
             self = -1;
@@ -235,7 +268,8 @@ namespace LeoECSLiteExtensions.Hierarchy.Enumerators
         }
 
         /// <summary>No filter matches every entity.</summary>
-        public static bool Matches(IEcsFilter? filter, int entity)
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static bool Matches(EcsFilter? filter, int entity)
         {
             return filter == null || filter.Has(entity);
         }

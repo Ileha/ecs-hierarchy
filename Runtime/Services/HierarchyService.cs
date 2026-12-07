@@ -6,19 +6,26 @@ using LeoECSLiteExtensions.Hierarchy.API;
 using LeoECSLiteExtensions.Hierarchy.Components;
 using LeoECSLiteExtensions.Hierarchy.Enumerators;
 using Zenject;
+#if ENABLE_IL2CPP
+using Unity.IL2CPP.CompilerServices;
+#endif
 
 namespace LeoECSLiteExtensions.Hierarchy.Services
 {
     /// <summary>
     /// Intrusive linked list over <see cref="Relationship{TKind}" />: every operation is O(1) per link and allocates nothing.
     /// </summary>
+#if ENABLE_IL2CPP
+    [Il2CppSetOption(Option.NullChecks, false)]
+    [Il2CppSetOption(Option.ArrayBoundsChecks, false)]
+#endif
     public sealed class HierarchyService<TKind> : IHierarchyReader<TKind>, IHierarchyWriter<TKind>
         where TKind : struct
     {
         private readonly EcsWorld _world;
         private readonly EcsPool<Relationship<TKind>> _pool;
         private readonly DiContainer _container;
-        private readonly Dictionary<Type, IEcsFilter> _filters = new();
+        private readonly Dictionary<RuntimeTypeHandle, EcsFilter> _filters = new(new TypeHandleComparer());
 
         public HierarchyService(EcsWorld world, EcsPool<Relationship<TKind>> pool, DiContainer container)
         {
@@ -76,7 +83,7 @@ namespace LeoECSLiteExtensions.Hierarchy.Services
             return HierarchyLinks.TryUnpack(_pool, _world, links.FirstChild, out child);
         }
 
-        private bool TryGetAncestor(int entity, IEcsFilter filter, out int ancestor)
+        private bool TryGetAncestor(int entity, EcsFilter filter, out int ancestor)
         {
             foreach (var match in new AncestorEnumerator<TKind>(_pool, _world, entity, filter))
             {
@@ -172,9 +179,9 @@ namespace LeoECSLiteExtensions.Hierarchy.Services
             where TExc : struct, IEcsFilterExc
             => new(_pool, _world, entity, GetFilter<IEcsFilter<TInc, TExc>>(), true);
 
-        private bool TryGetSelfOrAncestor(IEcsFilter filter, int entity, out int match)
+        private bool TryGetSelfOrAncestor(EcsFilter filter, int entity, out int match)
         {
-            if (filter.Has(entity))
+            if (HierarchyLinks.Matches(filter, entity))
             {
                 match = entity;
                 return true;
@@ -184,18 +191,18 @@ namespace LeoECSLiteExtensions.Hierarchy.Services
         }
 
         // Resolved on first use, then one dictionary lookup per call.
-        private IEcsFilter GetFilter<TFilter>()
+        private EcsFilter GetFilter<TFilter>()
             where TFilter : IEcsFilter
         {
-            var type = typeof(TFilter);
+            var key = typeof(TFilter).TypeHandle;
 
-            if (_filters.TryGetValue(type, out var filter))
+            if (_filters.TryGetValue(key, out var filter))
             {
                 return filter;
             }
 
-            filter = _container.Resolve<TFilter>();
-            _filters[type] = filter;
+            filter = _container.Resolve<TFilter>().Value;
+            _filters[key] = filter;
 
             return filter;
         }
@@ -279,6 +286,14 @@ namespace LeoECSLiteExtensions.Hierarchy.Services
             ref var parentLinks = ref _pool.Get(parent);
             parentLinks.FirstChild = default;
             parentLinks.ChildCount = 0;
+        }
+
+        // Unity's class library may lack IEquatable<RuntimeTypeHandle>; the default comparer would then box on every lookup.
+        private sealed class TypeHandleComparer : IEqualityComparer<RuntimeTypeHandle>
+        {
+            public bool Equals(RuntimeTypeHandle x, RuntimeTypeHandle y) => x.Equals(y);
+
+            public int GetHashCode(RuntimeTypeHandle handle) => handle.GetHashCode();
         }
     }
 }
